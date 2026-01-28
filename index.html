@@ -1,0 +1,161 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Railway Booking Form</title>
+    <link rel="stylesheet" href="index.css" />
+  </head>
+
+  <body>
+    <script>
+      const handleName = () => {
+        const name = document.getElementById("name").value;
+        const p = document.getElementById("1");
+
+        if (name.length === 0) {
+          p.innerText = "Passenger name is required";
+        } else {
+          p.innerText = "";
+        }
+      };
+
+      const handleAge = () => {
+        const age = document.getElementById("age").value;
+        const p = document.getElementById("2");
+
+        if (age === "" || age <= 0) {
+          p.innerText = "Enter valid age";
+        } else {
+          p.innerText = "";
+        }
+      };
+
+      const handleFrom = () => {
+        const from = document.getElementById("from").value;
+        const p = document.getElementById("3");
+
+        if (from === "") {
+          p.innerText = "Enter source station";
+        } else {
+          p.innerText = "";
+        }
+      };
+
+      const handleTo = () => {
+        const to = document.getElementById("to").value;
+        const p = document.getElementById("4");
+
+        if (to === "") {
+          p.innerText = "Enter destination station";
+        } else {
+          p.innerText = "";
+        }
+      };
+
+      const handleDate = () => {
+        const date = document.getElementById("date").value;
+        const p = document.getElementById("5");
+
+        if (date === "") {
+          p.innerText = "Select journey date";
+        } else {
+          p.innerText = "";
+        }
+      };
+
+      const onSubmit = (e) => {
+        e.preventDefault();
+
+        handleName();
+        handleAge();
+        handleFrom();
+        handleTo();
+        handleDate();
+
+        let isValid = true;
+
+        const genderError = document.getElementById("6");
+        if (!e.target.gender.value) {
+          genderError.innerText = "Select gender";
+          isValid = false;
+        } else {
+          genderError.innerText = "";
+        }
+
+        const classError = document.getElementById("7");
+        if (document.getElementById("class").value === "") {
+          classError.innerText = "Select class";
+          isValid = false;
+        } else {
+          classError.innerText = "";
+        }
+
+        const errorIds = ["1", "2", "3", "4", "5", "6", "7"];
+        for (let id of errorIds) {
+          if (document.getElementById(id).innerText !== "") {
+            isValid = false;
+            break;
+          }
+        }
+
+        const finalError = document.getElementById("finalError");
+
+        if (!isValid) {
+          finalError.innerText =
+            "Please fill all railway booking details correctly";
+          return;
+        }
+
+        finalError.innerText = "";
+        alert("Railway ticket booked successfully ");
+        e.target.submit();
+      };
+    </script>
+
+    <div class="Form">
+      <center><h2>Railway Booking Form</h2></center>
+
+      <form onsubmit="onSubmit(event)">
+        <label>Passenger Name</label>
+        <input type="text" id="name" onchange="handleName()" />
+        <p id="1"></p>
+
+        <label>Age</label>
+        <input type="number" id="age" onchange="handleAge()" />
+        <p id="2"></p>
+
+        <label>From Station</label>
+        <input type="text" id="from" onchange="handleFrom()" />
+        <p id="3"></p>
+
+        <label>To Station</label>
+        <input type="text" id="to" onchange="handleTo()" />
+        <p id="4"></p>
+
+        <label>Journey Date</label>
+        <input type="date" id="date" onchange="handleDate()" />
+        <p id="5"></p>
+
+        <div>
+          <label>Gender</label>
+          <input type="radio" name="gender" value="male" /> Male
+          <input type="radio" name="gender" value="female" /> Female
+          <p id="6"></p>
+        </div>
+
+        <label>Class</label>
+        <select id="class">
+          <option value="">Select Class</option>
+          <option>Sleeper</option>
+          <option>3A</option>
+          <option>2A</option>
+          <option>1A</option>
+        </select>
+        <p id="7"></p>
+
+        <p id="finalError" style="color: red"></p>
+
+        <input type="submit" value="Book Ticket" />
+      </form>
+    </div>
+  </body>
+</html>
